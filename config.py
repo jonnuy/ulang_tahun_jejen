@@ -23,11 +23,11 @@ WIN_TEXT = (
 )
 
 # File di folder assets/ (ganti file-nya, atau ubah nama di sini)
-PHOTO_FILE = "jejen_cantik.webp"          # foto utama (polaroid)
+PHOTO_FILE = "jejen.jpg"          # foto utama (polaroid)
 TOP_PHOTO_FILE = "top_photo.png"  # foto banner di bagian paling atas
 TOP_PHOTO_ALT = "Foto banner"
-MUSIC_FILE = "The 1975 - About You.mp3"  # musik latar (mp3)
-MUSIC_LABEL = "🎵 The 1975 — About You"
+MUSIC_FILE = "The 1975_About_You.mp3"  # musik latar (mp3)
+MUSIC_LABEL = "🎵 The 1975_About You"
 
 # Animasi bunga pembuka (bunga digambar dengan kode, bukan emoji)
 INTRO_SECONDS = 8      # lama bunga memenuhi layar sebelum halaman muncul
