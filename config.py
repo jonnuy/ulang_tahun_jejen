@@ -1,6 +1,6 @@
 """Semua isi website diatur di sini. Edit file ini, lalu jalankan: python build.py"""
 
-NAME = "Victor"
+NAME = "JejenAnis"
 
 TITLE_TEXT = f"Selamat Ulang Tahun {NAME}"
 TITLE = f"{TITLE_TEXT} 🎂"
@@ -23,11 +23,11 @@ WIN_TEXT = (
 )
 
 # File di folder assets/ (ganti file-nya, atau ubah nama di sini)
-PHOTO_FILE = "photo.png"          # foto utama (polaroid)
+PHOTO_FILE = "jejen_cantik.webp"          # foto utama (polaroid)
 TOP_PHOTO_FILE = "top_photo.png"  # foto banner di bagian paling atas
 TOP_PHOTO_ALT = "Foto banner"
-MUSIC_FILE = "music.mp3"
-MUSIC_LABEL = "🎵 Kahitna — Cantik"
+MUSIC_FILE = "The 1975 - About You.mp3"  # musik latar (mp3)
+MUSIC_LABEL = "🎵 The 1975 — About You"
 
 # Animasi bunga pembuka (bunga digambar dengan kode, bukan emoji)
 INTRO_SECONDS = 8      # lama bunga memenuhi layar sebelum halaman muncul
