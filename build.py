@@ -21,6 +21,8 @@ TEMPLATE = ROOT / "templates" / "index.html"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "docs"
 
+ASSET_FILES = (config.PHOTO_FILE, config.TOP_PHOTO_FILE, config.MUSIC_FILE)
+
 
 def hex_to_rgb(value: str) -> str:
     value = value.lstrip("#")
@@ -46,18 +48,26 @@ def build_context() -> dict:
         "CONFETTI": esc(c.CONFETTI),
         "WIN_TEXT": esc(c.WIN_TEXT),
         "MUSIC_LABEL": esc(c.MUSIC_LABEL),
-        "PETALS_JSON": json.dumps(c.PETALS, ensure_ascii=False),
         "PHOTO_SRC": f"assets/{c.PHOTO_FILE}",
+        "TOP_PHOTO_SRC": f"assets/{c.TOP_PHOTO_FILE}",
+        "TOP_PHOTO_ALT": html.escape(c.TOP_PHOTO_ALT, quote=True),
         "MUSIC_SRC": f"assets/{c.MUSIC_FILE}",
         "C1": c.C1, "C2": c.C2, "C3": c.C3, "C4": c.C4,
-        "DEEP": c.DEEP, "TEXT": c.TEXT,
+        "C5": c.C5, "C6": c.C6, "DEEP": c.DEEP, "TEXT": c.TEXT,
         "C1_RGB": hex_to_rgb(c.C1), "C2_RGB": hex_to_rgb(c.C2),
         "C4_RGB": hex_to_rgb(c.C4), "DEEP_RGB": hex_to_rgb(c.DEEP),
+        # warna yang dipakai bunga (kecuali C1 yang jadi latar animasi)
+        "FLOWER_COLORS_JSON": json.dumps([c.C2, c.C3, c.C4, c.C5, c.C6, c.DEEP]),
+        "FLOWER_CENTER_LIGHT": c.C1,
+        "FLOWER_CENTER_DARK": c.DEEP,
+        "INTRO_SECONDS": str(max(2, int(c.INTRO_SECONDS))),
+        "INTRO_ENABLED": "true" if c.INTRO_ENABLED else "false",
+        "BG_FLOWERS": str(max(0, int(c.BACKGROUND_FLOWERS))),
     }
 
 
 def build() -> None:
-    for name in (config.PHOTO_FILE, config.MUSIC_FILE):
+    for name in ASSET_FILES:
         if not (ASSETS / name).exists():
             sys.exit(f"File tidak ditemukan: assets/{name}")
 
@@ -65,8 +75,8 @@ def build() -> None:
     for key, value in build_context().items():
         page = page.replace("{{" + key + "}}", value)
 
-    if "{{" in page and "}}" in page:
-        left = sorted({w for w in page.split() if w.startswith("{{")})
+    left = sorted({w for w in page.replace("}}", "}} ").split() if w.startswith("{{")})
+    if left:
         print("Peringatan: placeholder belum terisi:", left)
 
     if OUT.exists():
@@ -74,7 +84,7 @@ def build() -> None:
     (OUT / "assets").mkdir(parents=True)
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (OUT / ".nojekyll").touch()  # supaya GitHub Pages tidak memproses ulang
-    for name in (config.PHOTO_FILE, config.MUSIC_FILE):
+    for name in ASSET_FILES:
         shutil.copy2(ASSETS / name, OUT / "assets" / name)
 
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())

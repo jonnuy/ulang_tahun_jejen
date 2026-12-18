@@ -12,28 +12,34 @@ MESSAGE = (
     "very very special day. Yesterday is history, tomorrow is mystery, "
     "but today is a gift — that's why it's called present."
 )
-EMOJI_ROW = "🎂🎂🎂🎂🕯️🕯️🕯️🕯️🥂🥂🥂🥂🎉🎉🎉🎉✨✨✨✨"
+EMOJI_ROW = "🎂🎂🎂🎂🎉🎉🎉🎉🥂🥂🥂🥂💙💙💙💙✨✨✨✨"
 
-NAV_1 = "🕯️ Ucapan"
-GAME_SUBTITLE = "Cocokkan semua pasangan kartu! Selamat bermain 🖤"
-CONFETTI = "🎉🥂✨🖤🎊"
+NAV_1 = "🎂 Ucapan"
+GAME_SUBTITLE = "Cocokkan semua pasangan kartu! Selamat bermain 💙"
+CONFETTI = "🎉🥂✨💙🎊"
 WIN_TEXT = (
     f"Kamu berhasil mencocokkan semua kartu!<br/>Selamat Ulang Tahun {NAME} 🥳"
-    "<br/>Semoga semua doa dan harapanmu terkabul! 🖤"
+    "<br/>Semoga semua doa dan harapanmu terkabul! 💙"
 )
 
-# Emoji yang berjatuhan di latar belakang
-PETALS = ["🥀", "🕯️", "✨", "🖤", "🍂", "⭐"]
-
 # File di folder assets/ (ganti file-nya, atau ubah nama di sini)
-PHOTO_FILE = "photo.png"
+PHOTO_FILE = "photo.png"          # foto utama (polaroid)
+TOP_PHOTO_FILE = "top_photo.png"  # foto banner di bagian paling atas
+TOP_PHOTO_ALT = "Foto banner"
 MUSIC_FILE = "music.mp3"
 MUSIC_LABEL = "🎵 Kahitna — Cantik"
 
-# Palet warna
-C1 = "#0F0A0A"    # background
-C2 = "#3B1E14"    # coklat gelap
-C3 = "#7A3E26"    # coklat
-C4 = "#A81B1E"    # merah aksen
-DEEP = "#5A0E14"  # maroon
-TEXT = "#F0E1D0"  # teks terang (agar terbaca di background gelap)
+# Animasi bunga pembuka (bunga digambar dengan kode, bukan emoji)
+INTRO_SECONDS = 8      # lama bunga memenuhi layar sebelum halaman muncul
+INTRO_ENABLED = True   # False = langsung tampilkan halaman tanpa animasi
+BACKGROUND_FLOWERS = 14  # jumlah bunga kecil yang jatuh pelan di latar (0 = mati)
+
+# Palet warna (dari paling gelap ke paling terang)
+DEEP = "#0077B6"  # judul, teks, tombol
+C6 = "#0096C7"    # garis bingkai
+C5 = "#00B4D8"
+C4 = "#48CAE4"    # aksen lembut
+C3 = "#90E0EF"
+C2 = "#ADE8F4"
+C1 = "#CAF0F8"    # background
+TEXT = DEEP
