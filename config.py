@@ -14,18 +14,40 @@ MESSAGE = (
 )
 EMOJI_ROW = "🎂🎂🎂🎂🎉🎉🎉🎉🥂🥂🥂🥂💙💙💙💙✨✨✨✨"
 
-NAV_1 = "🎂 Ucapan"
-GAME_SUBTITLE = "Cocokkan semua pasangan kartu! Selamat bermain 💙"
-CONFETTI = "🎉🥂✨💙🎊"
-WIN_TEXT = (
-    f"Kamu berhasil mencocokkan semua kartu!<br/>Selamat Ulang Tahun {NAME} 🥳"
-    "<br/>Semoga semua doa dan harapanmu terkabul! 💙"
-)
+# ── 3 widget di bagian bawah halaman ──────────────────────────────
+WIDGETS_TITLE = "Ada kejutan untukmu"
+WIDGETS_HINT = "Ketuk salah satu kotak di bawah 💙"
+
+# Widget 1: video
+W1_ICON = "🎬"
+W1_LABEL = "Momen Indah"
+W1_DESC = "Putar videonya"
+VIDEO_CAPTION = "Momen Indah Jean dalam 1 tahun terakhir"
+VIDEO_BG = "#00B4D8"          # warna kotak video
+
+# Widget 2: surat di atas kertas. Satu item = satu paragraf (baris baru).
+W2_ICON = "💌"
+W2_LABEL = "Surat Kecil"
+W2_DESC = "Baca pesannya"
+LETTER = [
+    "Di usia yang sudah menyentuh usia 21 tahun",
+    "bla bla bla bla bla bla bla ba",
+    "bla bla bla bla bla bla bla ba",
+]
+
+# Widget 3: game pecahkan balon
+W3_ICON = "🎈"
+W3_LABEL = "Pecahkan Balon"
+W3_DESC = "Main game kecil"
+GAME_SECONDS = 25             # lama permainan (detik)
+GAME_INTRO = "Ketuk balon sebanyak-banyaknya sebelum waktu habis. Balon 🎁 bernilai 3 poin!"
 
 # File di folder assets/ (ganti file-nya, atau ubah nama di sini)
 PHOTO_FILE = "jejen.jpg"          # foto utama (polaroid)
-TOP_PHOTO_FILE = "top_photo.png"  # foto banner di bagian paling atas
+TOP_PHOTO_FILE = "top_photo.png"  # foto banner, sekarang di bagian paling BAWAH
 TOP_PHOTO_ALT = "Foto banner"
+VIDEO_FILE = "momen.mp4"          # video widget 1
+PAPER_FILE = "kertas.jpg"         # gambar kertas widget 2
 MUSIC_FILE = "The 1975_About_You.mp3"  # musik latar (mp3)
 MUSIC_LABEL = "🎵 The 1975_About You"
 
@@ -34,12 +56,13 @@ INTRO_SECONDS = 8      # lama bunga memenuhi layar sebelum halaman muncul
 INTRO_ENABLED = True   # False = langsung tampilkan halaman tanpa animasi
 BACKGROUND_FLOWERS = 14  # jumlah bunga kecil yang jatuh pelan di latar (0 = mati)
 
-# Palet warna (dari paling gelap ke paling terang)
-DEEP = "#0077B6"  # judul, teks, tombol
-C6 = "#0096C7"    # garis bingkai
-C5 = "#00B4D8"
-C4 = "#48CAE4"    # aksen lembut
-C3 = "#90E0EF"
-C2 = "#ADE8F4"
-C1 = "#CAF0F8"    # background
-TEXT = DEEP
+# Palet warna (dari paling terang ke paling gelap)
+C1 = "#F0F3FA"
+C2 = "#D5DEEF"
+C3 = "#B1C9EF"
+C4 = "#8AAEE0"
+C5 = "#638ECB"
+C6 = "#395886"
+DEEP = C6          # warna paling gelap, dipakai untuk bayangan & panel
+TEXT = "#FFFFFF"   # semua tulisan putih
+PAPER_TEXT = C6    # pengecualian: tulisan di atas kertas krem (putih tidak terbaca)

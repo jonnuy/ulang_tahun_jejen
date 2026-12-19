@@ -21,7 +21,7 @@ TEMPLATE = ROOT / "templates" / "index.html"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "docs"
 
-ASSET_FILES = (config.PHOTO_FILE, config.TOP_PHOTO_FILE, config.MUSIC_FILE)
+ASSET_FILES = (config.PHOTO_FILE, config.TOP_PHOTO_FILE, config.VIDEO_FILE, config.PAPER_FILE, config.MUSIC_FILE)
 
 
 def hex_to_rgb(value: str) -> str:
@@ -43,10 +43,19 @@ def build_context() -> dict:
         "SUBTITLE": esc(c.SUBTITLE),
         "MESSAGE": esc(c.MESSAGE),
         "EMOJI_ROW": esc(c.EMOJI_ROW),
-        "NAV_1": esc(c.NAV_1),
-        "GAME_SUBTITLE": esc(c.GAME_SUBTITLE),
-        "CONFETTI": esc(c.CONFETTI),
-        "WIN_TEXT": esc(c.WIN_TEXT),
+        "WIDGETS_TITLE": esc(c.WIDGETS_TITLE),
+        "WIDGETS_HINT": esc(c.WIDGETS_HINT),
+        "W1_ICON": c.W1_ICON, "W1_LABEL": esc(c.W1_LABEL), "W1_DESC": esc(c.W1_DESC),
+        "W2_ICON": c.W2_ICON, "W2_LABEL": esc(c.W2_LABEL), "W2_DESC": esc(c.W2_DESC),
+        "W3_ICON": c.W3_ICON, "W3_LABEL": esc(c.W3_LABEL), "W3_DESC": esc(c.W3_DESC),
+        "VIDEO_CAPTION": esc(c.VIDEO_CAPTION),
+        "VIDEO_BG": c.VIDEO_BG,
+        "VIDEO_SRC": f"assets/{c.VIDEO_FILE}",
+        "PAPER_SRC": f"assets/{c.PAPER_FILE}",
+        "PAPER_TEXT": c.PAPER_TEXT,
+        "LETTER_HTML": "\n        ".join(f"<p>{esc(t)}</p>" for t in c.LETTER),
+        "GAME_INTRO": esc(c.GAME_INTRO),
+        "GAME_SECONDS": str(max(5, int(c.GAME_SECONDS))),
         "MUSIC_LABEL": esc(c.MUSIC_LABEL),
         "PHOTO_SRC": f"assets/{c.PHOTO_FILE}",
         "TOP_PHOTO_SRC": f"assets/{c.TOP_PHOTO_FILE}",
@@ -54,10 +63,11 @@ def build_context() -> dict:
         "MUSIC_SRC": f"assets/{c.MUSIC_FILE}",
         "C1": c.C1, "C2": c.C2, "C3": c.C3, "C4": c.C4,
         "C5": c.C5, "C6": c.C6, "DEEP": c.DEEP, "TEXT": c.TEXT,
+        "C3_RGB": hex_to_rgb(c.C3), "C5_RGB": hex_to_rgb(c.C5),
         "C1_RGB": hex_to_rgb(c.C1), "C2_RGB": hex_to_rgb(c.C2),
         "C4_RGB": hex_to_rgb(c.C4), "DEEP_RGB": hex_to_rgb(c.DEEP),
         # warna yang dipakai bunga (kecuali C1 yang jadi latar animasi)
-        "FLOWER_COLORS_JSON": json.dumps([c.C2, c.C3, c.C4, c.C5, c.C6, c.DEEP]),
+        "FLOWER_COLORS_JSON": json.dumps([c.C2, c.C3, c.C4, c.C5, c.C6]),
         "FLOWER_CENTER_LIGHT": c.C1,
         "FLOWER_CENTER_DARK": c.DEEP,
         "INTRO_SECONDS": str(max(2, int(c.INTRO_SECONDS))),
